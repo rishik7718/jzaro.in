@@ -1,35 +1,33 @@
-# JZARO — Digital Builder Portfolio
+# JZARO Portfolio + Supabase CMS
 
-A responsive, animated black / red / charcoal portfolio with a JZARO brand identity and an in-browser Control Room.
+## What changed
+- Replaced the browser-only PIN/localStorage editor with Supabase email/password authentication.
+- Only a user whose UUID exists in `public.admin_users` can enter the Control Room or write content (enforced by your database RLS policies).
+- Project cards, skills, social links and profile copy load from the JZARO-CMS database.
+- Save Changes writes to Supabase so public visitors receive the same published content.
+- NutriAware is not connected to or modified by this package.
 
-## Run locally
-1. Extract the ZIP.
-2. Open the `jzaro-portfolio` folder in VS Code.
-3. Open `index.html` with Live Server, or double-click it to open in a browser.
-4. No npm install or build command is required.
+## One-time database update
+The original schema needs two optional project fields used by the editor. In the JZARO-CMS SQL Editor, run:
 
-## Deploy
-This is a static website. Upload the contents of this folder to a static host such as Vercel, Netlify or GitHub Pages. For Vercel, import the folder/repository as a static project; no build command is needed and the output directory is the project root.
+```sql
+alter table public.projects
+  add column if not exists stack jsonb not null default '[]'::jsonb,
+  add column if not exists visual text;
+```
 
-## Control Room
-- Click **CONTROL ROOM** in the footer.
-- Starter PIN: `jzaro2026`
-- Change `ADMIN_PASSWORD` near the top of `app.js` before publishing.
-- The dashboard lets you add/remove projects, edit project descriptions, status, tech stack, live/repository URLs, hero copy, About, focus, contact details, social links and skills.
-- JZARO remains the brand identity; no personal initial monogram is used.
+## Configure and deploy
+`config.js` contains the JZARO-CMS Project URL and publishable key. The publishable key is intended for browser use; never add a secret/service-role key.
 
-## Important: understand the editing limitation
-The Control Room in this static starter saves changes to the current browser's `localStorage`. This is useful for previewing and managing content on the same browser, but:
-- it does **not** update the deployed website files;
-- it does **not** sync edits to other visitors or devices;
-- the PIN is visible in front-end JavaScript and is **not secure authentication**.
+1. Run the SQL migration above.
+2. Upload this folder's contents to the existing GitHub repository, replacing the old `index.html`, `styles.css`, and `app.js`, and adding `config.js`.
+3. Keep Vercel Root Directory set to `jzaro-portfolio` if the repository still has the same nested folder layout. If you upload the contents directly to the repository root, set Root Directory to `.`.
+4. Deploy on Vercel.
+5. Open the public site, click CONTROL ROOM, and sign in using the email/password of the Supabase Auth user whose UID you inserted into `public.admin_users`.
 
-For a real live CMS where edits made on the website instantly update the public portfolio for everyone, connect a backend/database and real authentication (for example Supabase) before treating the admin as production-ready. Do not put private secrets in this static project.
-
-## Current project links
-- NutriAware: https://nutriaware-xi.vercel.app
-- PlantCare AI: https://plantcare-ai-ezdf.onrender.com/
-- ShopVoice: deployed, but its public URL is intentionally left blank until supplied in Control Room.
-- NutriAware Showcase: https://nutriaware-showcase.vercel.app
-
-Project visuals are custom CSS interface abstractions, not actual product screenshots. Replace them with real screenshots later if you want exact product previews.
+## Important
+- The public site can read published projects, skills, social links and profile settings.
+- The CMS can manage project content and the skills/social/profile fields included in the editor.
+- If the database is empty, the public site displays the starter portfolio defaults. Open Control Room and press Save Changes once to seed them into the database.
+- If sign-in fails, confirm the account is in Authentication → Users and its exact UUID appears in `public.admin_users`.
+- Do not publish a Supabase secret/service-role key.

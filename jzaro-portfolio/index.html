@@ -59,12 +59,19 @@
   <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">JZARO<span class="reg">®</span></span></a><span>© <b id="year"></b> JZARO STUDIO. BUILT TO BE USEFUL.</span><button id="adminOpen" class="admin-trigger">CONTROL ROOM <span>↗</span></button></footer>
 
   <div class="modal-backdrop" id="projectModal" aria-hidden="true"><article class="project-modal"><button class="modal-close" data-close="projectModal">×</button><div id="modalContent"></div></article></div>
-  <div class="modal-backdrop" id="adminModal" aria-hidden="true"><section class="admin-panel"><button class="modal-close" data-close="adminModal">×</button><div class="section-tag">JZARO / CONTROL ROOM</div><h2>EDIT THE<br><span>FRONT DOOR.</span></h2><p class="admin-note">Manage projects, links, profile copy and skills here. Changes save in this browser. See README before publishing.</p>
-    <div id="adminLogin"><label>CONTROL ROOM PIN<input id="adminPassword" type="password" placeholder="Enter PIN"></label><button class="button button-red" id="loginBtn">UNLOCK <span>↗</span></button><p class="tiny">Starter PIN: <code>jzaro2026</code> — change it in app.js before deployment.</p></div>
-    <div id="adminContent" hidden><div class="admin-tabs"><button class="tab active" data-tab="projects">PROJECTS</button><button class="tab" data-tab="profile">SITE CONTENT</button></div>
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true"><section class="admin-panel"><button class="modal-close" data-close="adminModal">×</button><div class="section-tag">JZARO / CONTROL ROOM</div><h2>EDIT THE<br><span>FRONT DOOR.</span></h2><p class="admin-note">Private CMS · Sign in with your JZARO admin account. Published changes sync to every visitor.</p>
+    <div id="adminLogin">
+      <label>ADMIN EMAIL<input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email"></label>
+      <label>ADMIN PASSWORD<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+      <button class="button button-red" id="loginBtn">SIGN IN <span>↗</span></button>
+      <p class="tiny" id="authMessage">Only the account registered in the JZARO admin table can edit the site.</p>
+    </div>
+    <div id="adminContent" hidden><div class="admin-tabs"><button class="tab active" data-tab="projects">PROJECTS</button><button class="tab" data-tab="profile">SITE CONTENT</button></div><p class="tiny" id="cmsStatus">Connected.</p>
       <div id="projectEditor"></div><div id="profileEditor" hidden></div>
-      <div class="admin-actions"><button class="button button-red" id="saveAdmin">SAVE CHANGES</button><button class="button button-quiet" id="resetAdmin">RESET STARTER CONTENT</button></div>
+      <div class="admin-actions"><button class="button button-red" id="saveAdmin">SAVE CHANGES</button><button class="button button-quiet" id="logoutBtn">SIGN OUT</button></div>
     </div>
   </section></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body></html>
