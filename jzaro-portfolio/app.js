@@ -1,4 +1,4 @@
-const ADMIN_PASSWORD="jzaro2026"; // Change before deployment. This is a front-end PIN, not secure authentication.
+const ADMIN_PASSWORD="fvcdsxza@1423"; // Change before deployment. This is a front-end PIN, not secure authentication.
 const STORE="jzaro_site_content_v1";
 const defaults={
  profile:{
