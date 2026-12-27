@@ -8,7 +8,7 @@
 - NutriAware is not connected to or modified by this package.
 
 ## One-time database update
-The original schema needs two optional project fields used by the editor. In the JZARO-CMS SQL Editor, run:
+The original schema needs two optional project fields used by the editor. In the JZARO-CMS SQL Editor, run:,
 
 ```sql
 alter table public.projects
