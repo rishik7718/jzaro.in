@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="JZARO — independent digital builder. Selected work, experiments and ideas.">
+  <title>JZARO® — Digital Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div><div class="cursor-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="JZARO home"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">JZARO<span class="reg">®</span></span></a>
+    <nav class="main-nav"><a href="#work">WORK <b>01</b></a><a href="#about">ABOUT <b>02</b></a><a href="#contact">CONTACT <b>03</b></a></nav>
+    <a class="top-cta" href="#contact">LET'S TALK <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span><span id="heroKicker">INDEPENDENT DIGITAL BUILDER</span><span class="eyebrow-line"></span><span>IND / 2026</span></div>
+        <h1 id="heroTitle">IDEAS INTO<br><span class="outline-word">DIGITAL</span><br><span class="red-word">REALITY<span class="period">.</span></span></h1>
+        <div class="hero-bottom"><p id="heroDescription">A creative development brand building useful digital products, thoughtful interfaces and experiments that make ideas real.</p><div class="hero-buttons"><a class="button button-red" href="#work">EXPLORE WORK <span>↘</span></a><a class="button button-quiet" href="#about">WHO WE ARE <span>↗</span></a></div></div>
+      </div>
+      <div class="hero-graphic" aria-label="JZARO abstract brand graphic">
+        <div class="graphic-ring ring-1"></div><div class="graphic-ring ring-2"></div><div class="graphic-ring ring-3"></div>
+        <div class="graphic-cross cross-one">+</div><div class="graphic-cross cross-two">+</div>
+        <div class="graphic-core"><span class="core-top">JZ / 001</span><strong>J<span>Z</span></strong><small>MAKE IT<br>MATTER.</small></div>
+        <div class="graphic-label label-one">THINK / BUILD / SHIP</div><div class="graphic-label label-two">NO TEMPLATE ENERGY</div>
+        <div class="graphic-index">01—04</div>
+      </div>
+      <div class="hero-ticker"><span>DESIGN WITH INTENT</span><i>✳</i><span>BUILD WITH PURPOSE</span><i>✳</i><span>SHIP WHAT MATTERS</span><i>✳</i><span>DESIGN WITH INTENT</span><i>✳</i></div>
+    </section>
+
+    <section class="manifesto">
+      <div class="section-tag">[ THE JZARO POINT OF VIEW ]</div>
+      <p>NOT HERE TO ADD MORE NOISE.<br>HERE TO <span>MAKE THINGS THAT WORK.</span></p>
+      <div class="manifesto-side">CURIOSITY IS THE START.<br>EXECUTION IS THE DIFFERENCE.</div>
+    </section>
+
+    <section class="work-section section-wrap" id="work">
+      <div class="section-heading"><div><div class="section-tag">01 / SELECTED WORK</div><h2>BUILT.<br><span>NOT JUST IMAGINED.</span></h2></div><p>Digital products, experiments and useful ideas — taken from a blank screen to something people can actually explore.</p></div>
+      <div class="work-toolbar"><span>PROJECT INDEX <b id="projectCount">04 PROJECTS</b></span><div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="deployed">LIVE</button></div></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section class="about-section" id="about"><div class="section-wrap about-layout">
+      <div class="about-left"><div class="section-tag">02 / THE BUILDER BEHIND IT</div><div class="about-symbol">J<span>Z</span><i>®</i></div><h2 id="aboutHeading">CURIOUS<br>BY DEFAULT.<br><span>BUILDER BY CHOICE.</span></h2></div>
+      <div class="about-right"><div class="about-bigline">A SMALL STUDIO MINDSET.<br><span>A SHIP-IT ATTITUDE.</span></div><p id="aboutText">JZARO is the independent digital playground of a developer who likes turning rough ideas into real, usable experiences. From product thinking to frontend details, the goal is always to make the work useful — and make it work.</p><p id="focusText">Currently exploring full-stack development, product design, APIs and better ways to build for real people.</p><div class="skills-label">CURRENT TOOLKIT / EDITABLE</div><div class="skill-list" id="skillList"></div></div>
+    </div></section>
+
+    <section class="contact-section section-wrap" id="contact"><div class="section-tag">03 / HAVE SOMETHING IN MIND?</div><div class="contact-title">LET'S MAKE<br><span>IT REAL<span class="red-word">.</span></span></div><div class="contact-row"><p id="contactText">Have a project, an idea or just want to connect? Drop a line. The next good thing could start here.</p><a id="emailLink" class="contact-button" href="mailto:hello@example.com">START A CONVERSATION <span>↗</span></a></div><div class="social-row"><span>FIND JZARO ELSEWHERE</span><div><a id="githubLink" href="#" target="_blank" rel="noreferrer">GITHUB ↗</a><a id="linkedinLink" href="#" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a id="instagramLink" href="#" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div></div></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">JZARO<span class="reg">®</span></span></a><span>© <b id="year"></b> JZARO STUDIO. BUILT TO BE USEFUL.</span><button id="adminOpen" class="admin-trigger">CONTROL ROOM <span>↗</span></button></footer>
+
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true"><article class="project-modal"><button class="modal-close" data-close="projectModal">×</button><div id="modalContent"></div></article></div>
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true"><section class="admin-panel"><button class="modal-close" data-close="adminModal">×</button><div class="section-tag">JZARO / CONTROL ROOM</div><h2>EDIT THE<br><span>FRONT DOOR.</span></h2><p class="admin-note">Manage projects, links, profile copy and skills here. Changes save in this browser. See README before publishing.</p>
+    <div id="adminLogin"><label>CONTROL ROOM PIN<input id="adminPassword" type="password" placeholder="Enter PIN"></label><button class="button button-red" id="loginBtn">UNLOCK <span>↗</span></button><p class="tiny">Starter PIN: <code>jzaro2026</code> — change it in app.js before deployment.</p></div>
+    <div id="adminContent" hidden><div class="admin-tabs"><button class="tab active" data-tab="projects">PROJECTS</button><button class="tab" data-tab="profile">SITE CONTENT</button></div>
+      <div id="projectEditor"></div><div id="profileEditor" hidden></div>
+      <div class="admin-actions"><button class="button button-red" id="saveAdmin">SAVE CHANGES</button><button class="button button-quiet" id="resetAdmin">RESET STARTER CONTENT</button></div>
+    </div>
+  </section></div>
+  <script src="app.js"></script>
+</body></html>
